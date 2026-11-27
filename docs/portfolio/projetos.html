@@ -55,28 +55,43 @@
       <ol class="timeline">
 
         <!-- 6DSM -->
-        <li class="entry is-upcoming">
+        <li class="entry is-latest">
           <div class="when">
             <span class="when-code">6DSM</span>
             <span class="when-term">2º Sem. 2026</span>
-            <span class="status is-muted">Em andamento</span>
+            <span class="status">Mais recente</span>
           </div>
-          <div class="upcoming">
-            <h3>Projeto do sexto semestre</h3>
-            <p>Em desenvolvimento neste semestre. Os detalhes entram aqui assim que o projeto avançar.</p>
-          </div>
+          <article class="project" data-projeto="procon">
+            <button class="project-shot" type="button" data-abrir="procon" aria-label="Ver detalhes do Chatbot de Orientação ao Consumidor">
+              <img src="img/procon1.jpg" alt="Conversa no WhatsApp com o chatbot do PROCON Jacareí confirmando um agendamento presencial com número de protocolo" width="1267" height="750" />
+            </button>
+            <div class="project-body">
+              <h3>Chatbot de Orientação ao Consumidor – PROCON Jacareí</h3>
+              <p class="project-desc">Chatbot no WhatsApp, em parceria com o PROCON de Jacareí-SP, que orienta o cidadão sobre seus direitos como consumidor por meio de fluxos decisórios, com apoio de uma LLM local e agendamento de atendimento presencial gerenciado em um painel web.</p>
+              <div class="contrib">
+                <strong>Minha contribuição</strong>
+                Modelagem dos fluxos decisórios do PROCON em JSON com validação por JSON Schema e Python, fluxogramas em Mermaid, melhoria visual da tela de agendamentos do painel web e matriz de acesso da documentação de LGPD.
+              </div>
+              <ul class="tags" aria-label="Tecnologias">
+                <li>Node.js</li><li>TypeScript</li><li>Express</li><li>React</li><li>Vite</li><li>PostgreSQL</li><li>WhatsApp</li><li>Ollama / LLM</li><li>JSON Schema</li><li>Python</li><li>Docker</li><li>LGPD</li>
+              </ul>
+              <div class="actions">
+                <button class="btn btn-primary" type="button" data-abrir="procon">Ver detalhes</button>
+                <a class="btn" href="https://github.com/TechWizards-Tech/DSM-6" target="_blank" rel="noopener">Repositório no GitHub</a>
+              </div>
+            </div>
+          </article>
         </li>
 
         <!-- 5DSM -->
-        <li class="entry is-latest">
+        <li class="entry">
           <div class="when">
             <span class="when-code">5DSM</span>
             <span class="when-term">1º Sem. 2026</span>
-            <span class="status">Mais recente</span>
           </div>
           <article class="project" data-projeto="wizardvision">
             <button class="project-shot" type="button" data-abrir="wizardvision" aria-label="Ver detalhes do WizardVision">
-              <img src="img/wizard1.jpg" alt="Dashboard do WizardVision com estatísticas do elenco e cards de atletas" width="1440" height="900" />
+              <img src="img/wizard1.jpg" alt="Dashboard do WizardVision com estatísticas do elenco e cards de atletas" width="1440" height="900" loading="lazy" />
             </button>
             <div class="project-body">
               <h3>WizardVision</h3>
@@ -277,6 +292,36 @@
   </dialog>
 
   <!-- Conteúdo completo de cada projeto -->
+
+  <template id="tpl-procon" data-semestre="6DSM – 2º Sem. 2026">
+    <h2 id="detalhes-titulo">Chatbot de Orientação ao Consumidor – PROCON Jacareí</h2>
+    <p class="lead">Chatbot no WhatsApp que orienta o cidadão sobre seus direitos como consumidor.</p>
+    <p class="team">TechWizards: Raquel Massae (eu), Bruna Regra, Pamela Freitas, Pollyana Roberta, Maria Eduarda, Felipe Correa e Leandro Barbosa. Parceiro: PROCON Jacareí-SP.</p>
+
+    <h4>Sobre o projeto</h4>
+    <p>O chatbot conduz o cidadão por fluxos decisórios fornecidos pelo PROCON, como atraso na entrega, garantia de produto, direito de arrependimento e cobrança por serviço não contratado. Ao final, apresenta um resumo do caso, os documentos necessários e os próximos passos, sempre deixando claro que a resposta é orientativa. Uma LLM local (Ollama) reescreve as respostas em linguagem mais clara, sem decidir o resultado, e o usuário é avisado quando ela é usada.</p>
+    <p>Quando a dúvida não é resolvida, o cidadão agenda um atendimento presencial pelo próprio WhatsApp e recebe um protocolo de confirmação. Os funcionários gerenciam os agendamentos em um painel web, com filtros e ações de confirmar, remarcar e cancelar. O sistema registra as interações para análise dos fluxos mais usados, segue a LGPD e foi validado com o PROCON. O projeto seguiu Scrum em três sprints, com Docker, testes automatizados e CI/CD.</p>
+
+    <h4>Minha contribuição</h4>
+    <div class="contrib">
+      <p>Modelei os fluxos decisórios do PROCON em JSON, com um JSON Schema e um script em Python que valida a estrutura de cada fluxo. Criei também os fluxogramas de cada caso em Mermaid, gerados automaticamente por script. No front-end, reformulei o visual da tela de agendamentos do painel web. Na adequação à LGPD, escrevi a matriz de acesso e controle de permissões, com base no princípio do menor privilégio. Também fiz a integração final das entregas da equipe na branch principal.</p>
+    </div>
+
+    <h4>Tecnologias</h4>
+    <ul class="tags">
+      <li>Node.js</li><li>TypeScript</li><li>Express</li><li>React</li><li>Vite</li><li>PostgreSQL</li><li>WhatsApp (Baileys)</li><li>Ollama / LLM</li><li>JSON Schema</li><li>Python</li><li>Mermaid</li><li>Vitest</li><li>Docker</li><li>CI/CD</li><li>LGPD</li><li>Scrum</li>
+    </ul>
+
+    <h4>Telas</h4>
+    <div class="gallery">
+      <figure class="wide"><img src="img/procon1.jpg" alt="Conversa no WhatsApp com a lista de horários disponíveis e a confirmação do agendamento com protocolo, data e local" loading="lazy" /><figcaption>Agendamento presencial pelo WhatsApp (dados pessoais ocultos)</figcaption></figure>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://github.com/TechWizards-Tech/DSM-6" target="_blank" rel="noopener">Repositório no GitHub</a>
+      <a class="btn" href="https://youtu.be/tzTPzav2Afk" target="_blank" rel="noopener">Vídeo da entrega final</a>
+    </div>
+  </template>
 
   <template id="tpl-wizardvision" data-semestre="5DSM – 1º Sem. 2026">
     <h2 id="detalhes-titulo">WizardVision</h2>
